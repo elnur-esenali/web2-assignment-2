@@ -18,4 +18,9 @@ function getProfileById(req, res){
     res.status(200).json(profile)
 }
 
-module.exports = { getAllProfiles, getProfileById }
+function createProfile(req, res){
+    const profile = profileModel.createProfile(req.body)
+    res.status(201).json(profile)
+}
+
+module.exports = { getAllProfiles, getProfileById, createProfile }

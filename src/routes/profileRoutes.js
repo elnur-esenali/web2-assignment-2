@@ -7,4 +7,6 @@ router.get('/', profileController.getAllProfiles)
 
 router.get('/:id', profileController.getProfileById)
 
+router.post('/', profileController.createProfile)
+
 module.exports = router
