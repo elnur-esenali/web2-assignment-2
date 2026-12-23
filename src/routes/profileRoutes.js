@@ -5,4 +5,6 @@ const router = express.Router()
 
 router.get('/', profileController.getAllProfiles)
 
+router.get('/:id', profileController.getProfileById)
+
 module.exports = router

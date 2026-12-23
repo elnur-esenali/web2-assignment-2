@@ -6,4 +6,16 @@ function getAllProfiles(req, res){
 }
 
 
-module.exports = { getAllProfiles }
+
+function getProfileById(req, res){
+    const id = Number(req.params.id)
+    const profile = profileModel.getProfileById(id)
+
+    if(!profile){
+        return res.status(404).json({error: "Profile not found"})
+    }
+
+    res.status(200).json(profile)
+}
+
+module.exports = { getAllProfiles, getProfileById }
