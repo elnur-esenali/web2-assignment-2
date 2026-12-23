@@ -34,5 +34,16 @@ function updateProfile(req, res){
     res.status(200).json(profile)
 }
 
+function deleteProfile(req, res){
+    const id = Number(req.params.id)
+    const deleted = profileModel.deleteProfile(id)
 
-module.exports = { getAllProfiles, getProfileById, createProfile, updateProfile }
+    if (!deleted){
+        return res.status(404).json({ error: 'Profile not found' })
+    }
+
+    res.status(200).json({ message: 'Profile deleted' })
+}
+
+
+module.exports = { getAllProfiles, getProfileById, createProfile, updateProfile, deleteProfile }
